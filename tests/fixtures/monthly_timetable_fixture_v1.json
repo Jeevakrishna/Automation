@@ -1,0 +1,19 @@
+{
+  "fixture_id": "monthly_timetable_fixture_v1",
+  "rule_id": "MONTHLY_RULE_001",
+  "description": "Approved equivalence evidence for day 5 of every month at 04:15 (Asia/Kolkata).",
+  "timezone": "Asia/Kolkata",
+  "params": {"day_of_month": 5, "hour": 4, "minute": 15},
+  "horizon": {"start": "2026-01-01", "end": "2026-12-31"},
+  "expected_count": 12,
+  "expected_fire_times": [
+    "2026-01-05T04:15:00",
+    "2026-02-05T04:15:00",
+    "2026-03-05T04:15:00",
+    "2026-12-05T04:15:00"
+  ],
+  "forbidden_fire_times": [
+    "2026-01-06T04:15:00",
+    "2026-01-05T05:15:00"
+  ]
+}

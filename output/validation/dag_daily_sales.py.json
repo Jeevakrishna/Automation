@@ -1,0 +1,23 @@
+{
+  "file": "dag_daily_sales.py",
+  "sha256": "e489547823326843d4a0f25fa0e5f77603fa1bf4c02905a55814fdd2c7760e13",
+  "dag_id": "daily_sales_extract",
+  "rule_id": "DAILY_RULE_001",
+  "status": "CONVERTED_VALIDATED",
+  "proposed_cron": "30 2 * * *",
+  "validation": {
+    "input_integrity": "PASS",
+    "transformation_scope": "PASS",
+    "python_syntax": "PASS",
+    "cron_grammar": "PASS",
+    "rule_completeness": "PASS",
+    "semantic_comparison": "VERIFIED",
+    "regression": "PASS",
+    "target_environment": "SKIPPED",
+    "fixture_id": "daily_timetable_fixture_v1",
+    "details": [
+      "semantic comparison PASSED against fixture 'daily_timetable_fixture_v1' (365 fires over 2026-01-01..2026-12-31)",
+      "target Airflow environment check not run (outside POC scope)"
+    ]
+  }
+}

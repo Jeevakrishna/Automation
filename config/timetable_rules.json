@@ -1,0 +1,145 @@
+{
+  "schema_version": "1.0",
+  "cron_dialect": "five_field_standard",
+  "defaults": {
+    "require_timezone": false,
+    "staging_statuses": ["CONVERTED_VALIDATED"]
+  },
+  "rules": [
+    {
+      "rule_id": "DAILY_RULE_001",
+      "rule_version": "1.0",
+      "timetable_import": "custom_timetables.daily.DailyRunTimetable",
+      "category": "DAILY",
+      "constructor_params": ["hour", "minute", "timezone"],
+      "required_params": ["hour", "minute"],
+      "param_meaning": {
+        "hour": "same-day run hour (0-23)",
+        "minute": "same-day run minute (0-59)",
+        "timezone": "IANA timezone name; the cron string itself carries no timezone"
+      },
+      "cron_derivation": {"type": "fixed_daily", "hour_param": "hour", "minute_param": "minute"},
+      "timezone_handling": "preserve_dag_timezone",
+      "logical_date_behaviour": "Logical date equals the same-day run date, matching a standard cron schedule.",
+      "data_interval_behaviour": "Data interval is previous run to current run, identical to a cron-based schedule.",
+      "boundary_test_cases": ["ordinary_day", "month_end", "year_end", "leap_day"],
+      "equivalence_evidence": "daily_timetable_fixture_v1",
+      "owner": "data-platform-poc",
+      "equivalence_verified": true,
+      "auto_convert": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "NEXT_DAY_DAILY_RULE_001",
+      "rule_version": "1.0",
+      "timetable_import": "custom_timetables.daily.NextDayDailyTimetable",
+      "category": "NEXT_DAY_DAILY",
+      "constructor_params": ["cutoff_hour", "cutoff_minute", "run_hour", "run_minute", "timezone"],
+      "required_params": ["cutoff_hour", "cutoff_minute", "run_hour", "run_minute"],
+      "param_meaning": {
+        "cutoff_hour": "hour of the data availability cutoff (0-23)",
+        "cutoff_minute": "minute of the data availability cutoff (0-59)",
+        "run_hour": "documented fixed clock hour of the next-day run (0-23)",
+        "run_minute": "documented fixed clock minute of the next-day run (0-59)",
+        "timezone": "IANA timezone name"
+      },
+      "cron_derivation": {"type": "fixed_daily", "hour_param": "run_hour", "minute_param": "run_minute"},
+      "timezone_handling": "preserve_dag_timezone",
+      "logical_date_behaviour": "Logical date equals the run date; the cutoff only gates data availability and does not shift the logical date.",
+      "data_interval_behaviour": "Data interval is previous run to current run, identical to a daily cron schedule.",
+      "boundary_test_cases": ["ordinary_day", "cutoff_boundary_before", "cutoff_boundary_after", "month_end", "year_end"],
+      "equivalence_evidence": "next_day_daily_fixture_v1",
+      "owner": "data-platform-poc",
+      "equivalence_verified": true,
+      "auto_convert": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "NEXT_DAY_DAILY_RULE_002",
+      "rule_version": "1.0",
+      "timetable_import": "custom_timetables.daily.NextDayCutoffTimetable",
+      "category": "NEXT_DAY_DAILY",
+      "constructor_params": ["cutoff_hour", "cutoff_minute", "offset_hours", "timezone"],
+      "required_params": ["cutoff_hour", "cutoff_minute", "offset_hours"],
+      "param_meaning": {
+        "cutoff_hour": "hour of the data availability cutoff (0-23)",
+        "cutoff_minute": "minute of the data availability cutoff (0-59)",
+        "offset_hours": "internal offset added to the cutoff to obtain the run time; run-time derivation is not documented as equivalent to cron",
+        "timezone": "IANA timezone name"
+      },
+      "cron_derivation": {
+        "type": "daily_after_cutoff",
+        "cutoff_hour_param": "cutoff_hour",
+        "cutoff_minute_param": "cutoff_minute",
+        "offset_hours_param": "offset_hours"
+      },
+      "timezone_handling": "preserve_dag_timezone",
+      "logical_date_behaviour": "Logical date projection across the cutoff boundary is not documented. Do not assume equivalence.",
+      "data_interval_behaviour": "Data interval may differ from a plain cron schedule. Not verified.",
+      "boundary_test_cases": ["cutoff_boundary_before", "cutoff_boundary_after", "day_rollover"],
+      "equivalence_evidence": "NOT_PROVIDED",
+      "owner": "data-platform-poc",
+      "equivalence_verified": false,
+      "auto_convert": false,
+      "enabled": true
+    },
+    {
+      "rule_id": "MONTHLY_RULE_001",
+      "rule_version": "1.0",
+      "timetable_import": "custom_timetables.monthly.MonthlyRunTimetable",
+      "category": "MONTHLY",
+      "constructor_params": ["day_of_month", "hour", "minute", "timezone"],
+      "required_params": ["day_of_month", "hour", "minute"],
+      "param_meaning": {
+        "day_of_month": "day of month the run is anchored to (1-31)",
+        "hour": "run hour (0-23)",
+        "minute": "run minute (0-59)",
+        "timezone": "IANA timezone name"
+      },
+      "cron_derivation": {
+        "type": "fixed_monthly",
+        "day_param": "day_of_month",
+        "hour_param": "hour",
+        "minute_param": "minute"
+      },
+      "timezone_handling": "preserve_dag_timezone",
+      "logical_date_behaviour": "Logical date equals the anchored run date, matching a standard cron schedule.",
+      "data_interval_behaviour": "Data interval is previous run to current run, identical to a monthly cron schedule.",
+      "boundary_test_cases": ["ordinary_day", "month_end", "leap_february", "day_29_30_31"],
+      "equivalence_evidence": "monthly_timetable_fixture_v1",
+      "owner": "data-platform-poc",
+      "equivalence_verified": true,
+      "auto_convert": true,
+      "enabled": true
+    },
+    {
+      "rule_id": "NEXT_DAY_MONTHLY_RULE_001",
+      "rule_version": "1.0",
+      "timetable_import": "custom_timetables.monthly.NextDayMonthlyTimetable",
+      "category": "NEXT_DAY_MONTHLY",
+      "constructor_params": ["anchor_day", "cutoff_hour", "cutoff_minute", "timezone"],
+      "required_params": ["anchor_day", "cutoff_hour", "cutoff_minute"],
+      "param_meaning": {
+        "anchor_day": "monthly anchor day before the cutoff is applied (1-31)",
+        "cutoff_hour": "hour of the data availability cutoff (0-23)",
+        "cutoff_minute": "minute of the data availability cutoff (0-59)",
+        "timezone": "IANA timezone name"
+      },
+      "cron_derivation": {
+        "type": "monthly_after_anchor",
+        "anchor_day_param": "anchor_day",
+        "cutoff_hour_param": "cutoff_hour",
+        "cutoff_minute_param": "cutoff_minute"
+      },
+      "timezone_handling": "preserve_dag_timezone",
+      "logical_date_behaviour": "Month-end and year-end rollover semantics of the anchor+next-day projection are not documented. Do not assume equivalence.",
+      "data_interval_behaviour": "Data interval may differ from a plain cron schedule. Not verified.",
+      "boundary_test_cases": ["month_end", "year_end", "leap_february", "anchor_day_28_29_30_31"],
+      "equivalence_evidence": "NOT_PROVIDED",
+      "owner": "data-platform-poc",
+      "equivalence_verified": false,
+      "auto_convert": false,
+      "enabled": true
+    }
+  ]
+}

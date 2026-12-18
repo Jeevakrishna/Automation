@@ -1,0 +1,20 @@
+{
+  "fixture_id": "daily_timetable_fixture_v1",
+  "rule_id": "DAILY_RULE_001",
+  "description": "Approved equivalence evidence for a same-day daily run at 02:30 (Asia/Kolkata).",
+  "timezone": "Asia/Kolkata",
+  "params": {"hour": 2, "minute": 30},
+  "horizon": {"start": "2026-01-01", "end": "2026-12-31"},
+  "expected_count": 365,
+  "expected_fire_times": [
+    "2026-01-01T02:30:00",
+    "2026-02-28T02:30:00",
+    "2026-03-01T02:30:00",
+    "2026-06-15T02:30:00",
+    "2026-12-31T02:30:00"
+  ],
+  "forbidden_fire_times": [
+    "2026-01-01T03:30:00",
+    "2026-06-15T02:31:00"
+  ]
+}

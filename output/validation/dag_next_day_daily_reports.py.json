@@ -1,0 +1,23 @@
+{
+  "file": "dag_next_day_daily_reports.py",
+  "sha256": "4c59337202c212024620f458c83650226a688a34965fa44f847fbf6be4bbb4ae",
+  "dag_id": "next_day_daily_reports",
+  "rule_id": "NEXT_DAY_DAILY_RULE_001",
+  "status": "CONVERTED_VALIDATED",
+  "proposed_cron": "0 1 * * *",
+  "validation": {
+    "input_integrity": "PASS",
+    "transformation_scope": "PASS",
+    "python_syntax": "PASS",
+    "cron_grammar": "PASS",
+    "rule_completeness": "PASS",
+    "semantic_comparison": "VERIFIED",
+    "regression": "PASS",
+    "target_environment": "SKIPPED",
+    "fixture_id": "next_day_daily_fixture_v1",
+    "details": [
+      "semantic comparison PASSED against fixture 'next_day_daily_fixture_v1' (365 fires over 2026-01-01..2026-12-31)",
+      "target Airflow environment check not run (outside POC scope)"
+    ]
+  }
+}

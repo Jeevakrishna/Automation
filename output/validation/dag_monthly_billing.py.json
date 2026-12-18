@@ -1,0 +1,23 @@
+{
+  "file": "dag_monthly_billing.py",
+  "sha256": "f2380450bc5db33a144ef6daf498cfda46a990a2bf75a9ff14c88cdf0b0647d2",
+  "dag_id": "monthly_billing_rollup",
+  "rule_id": "MONTHLY_RULE_001",
+  "status": "CONVERTED_VALIDATED",
+  "proposed_cron": "15 4 5 * *",
+  "validation": {
+    "input_integrity": "PASS",
+    "transformation_scope": "PASS",
+    "python_syntax": "PASS",
+    "cron_grammar": "PASS",
+    "rule_completeness": "PASS",
+    "semantic_comparison": "VERIFIED",
+    "regression": "PASS",
+    "target_environment": "SKIPPED",
+    "fixture_id": "monthly_timetable_fixture_v1",
+    "details": [
+      "semantic comparison PASSED against fixture 'monthly_timetable_fixture_v1' (12 fires over 2026-01-01..2026-12-31)",
+      "target Airflow environment check not run (outside POC scope)"
+    ]
+  }
+}

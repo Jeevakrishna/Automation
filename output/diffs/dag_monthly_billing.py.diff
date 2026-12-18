@@ -1,0 +1,11 @@
+--- dag_monthly_billing.py
++++ proposed/dag_monthly_billing.py
+@@ -9,7 +9,7 @@
+ dag = DAG(
+     dag_id="monthly_billing_rollup",
+     start_date=datetime(2024, 1, 1),
+-    schedule=MonthlyRunTimetable(day_of_month=5, hour=4, minute=15, timezone="Asia/Kolkata"),
++    schedule="15 4 5 * *",
+     catchup=False,
+     tags=["billing", "monthly"],
+ )

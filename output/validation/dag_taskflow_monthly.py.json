@@ -1,0 +1,23 @@
+{
+  "file": "dag_taskflow_monthly.py",
+  "sha256": "89e9b287b7b5cebaf77177aef190b5a542be9b90dbbb8ff92aeab1a1fef8b8b0",
+  "dag_id": "taskflow_monthly_report",
+  "rule_id": "MONTHLY_RULE_001",
+  "status": "CONVERTED_NOT_SEMANTICALLY_VERIFIED",
+  "proposed_cron": "0 6 15 * *",
+  "validation": {
+    "input_integrity": "PASS",
+    "transformation_scope": "PASS",
+    "python_syntax": "PASS",
+    "cron_grammar": "PASS",
+    "rule_completeness": "PASS",
+    "semantic_comparison": "NOT_VERIFIED",
+    "regression": "PASS",
+    "target_environment": "SKIPPED",
+    "fixture_id": "monthly_timetable_fixture_v1",
+    "details": [
+      "fixture 'monthly_timetable_fixture_v1' targets different parameters {'day_of_month': {'fixture': 5, 'actual': 15}, 'hour': {'fixture': 4, 'actual': 6}, 'minute': {'fixture': 15, 'actual': 0}}; semantic equivalence NOT_VERIFIED for this DAG",
+      "target Airflow environment check not run (outside POC scope)"
+    ]
+  }
+}

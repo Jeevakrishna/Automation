@@ -1,0 +1,11 @@
+--- dag_daily_sales.py
++++ proposed/dag_daily_sales.py
+@@ -9,7 +9,7 @@
+ with DAG(
+     dag_id="daily_sales_extract",
+     start_date=datetime(2024, 1, 1),
+-    schedule=DailyRunTimetable(hour=2, minute=30, timezone="Asia/Kolkata"),
++    schedule="30 2 * * *",
+     catchup=False,
+     tags=["sales", "daily"],
+ ) as dag:

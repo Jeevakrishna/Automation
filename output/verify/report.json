@@ -1,0 +1,71 @@
+{
+  "mode": "verify",
+  "totals": {
+    "files_or_dags": 3
+  },
+  "status_counts": {
+    "CONVERTED_VALIDATED": 0,
+    "CONVERTED_NOT_SEMANTICALLY_VERIFIED": 0,
+    "REVIEW_REQUIRED": 0,
+    "UNSUPPORTED": 0,
+    "NO_CHANGE_REQUIRED": 3,
+    "PARSE_ERROR": 0,
+    "VALIDATION_FAILED": 0
+  },
+  "results": [
+    {
+      "file_rel": "dag_daily_sales.py",
+      "sha256": "10d6074e07f1ad28ad2dd9bfd4f508083dfddddd6a523242e660e8deb5971c74",
+      "dag_id": "daily_sales_extract",
+      "dag_lineno": 9,
+      "field_name": "schedule",
+      "expr_text": "\"30 2 * * *\"",
+      "timetable_identity": null,
+      "category": "OTHER",
+      "status": "NO_CHANGE_REQUIRED",
+      "proposed_cron": null,
+      "rule_id": null,
+      "reason": "already a cron/preset schedule: '30 2 * * *'",
+      "validation": null,
+      "candidate_path": null,
+      "diff_path": null,
+      "validation_path": null
+    },
+    {
+      "file_rel": "dag_monthly_billing.py",
+      "sha256": "cb1c2a5d7cff7b9ca77394705915758ae8eb311b978713d08484f91640467b94",
+      "dag_id": "monthly_billing_rollup",
+      "dag_lineno": 9,
+      "field_name": "schedule",
+      "expr_text": "\"15 4 5 * *\"",
+      "timetable_identity": null,
+      "category": "OTHER",
+      "status": "NO_CHANGE_REQUIRED",
+      "proposed_cron": null,
+      "rule_id": null,
+      "reason": "already a cron/preset schedule: '15 4 5 * *'",
+      "validation": null,
+      "candidate_path": null,
+      "diff_path": null,
+      "validation_path": null
+    },
+    {
+      "file_rel": "dag_next_day_daily_reports.py",
+      "sha256": "6b2ffc2b80af266f9ac4ca82676acfb3484c08b89a34713248ff7a03d67add7a",
+      "dag_id": "next_day_daily_reports",
+      "dag_lineno": 9,
+      "field_name": "schedule",
+      "expr_text": "\"0 1 * * *\"",
+      "timetable_identity": null,
+      "category": "OTHER",
+      "status": "NO_CHANGE_REQUIRED",
+      "proposed_cron": null,
+      "rule_id": null,
+      "reason": "already a cron/preset schedule: '0 1 * * *'",
+      "validation": null,
+      "candidate_path": null,
+      "diff_path": null,
+      "validation_path": null
+    }
+  ]
+}

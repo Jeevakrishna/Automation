@@ -1,0 +1,4 @@
+file,sha256,dag_id,dag_lineno,field,expression,timetable_identity,category,status,proposed_cron,rule_id,python_syntax,cron_grammar,transformation_scope,regression,semantic_comparison,target_environment,reason
+dag_daily_sales.py,10d6074e07f1ad28ad2dd9bfd4f508083dfddddd6a523242e660e8deb5971c74,daily_sales_extract,9,schedule,"""30 2 * * *""",,OTHER,NO_CHANGE_REQUIRED,,,,,,,,,already a cron/preset schedule: '30 2 * * *'
+dag_monthly_billing.py,cb1c2a5d7cff7b9ca77394705915758ae8eb311b978713d08484f91640467b94,monthly_billing_rollup,9,schedule,"""15 4 5 * *""",,OTHER,NO_CHANGE_REQUIRED,,,,,,,,,already a cron/preset schedule: '15 4 5 * *'
+dag_next_day_daily_reports.py,6b2ffc2b80af266f9ac4ca82676acfb3484c08b89a34713248ff7a03d67add7a,next_day_daily_reports,9,schedule,"""0 1 * * *""",,OTHER,NO_CHANGE_REQUIRED,,,,,,,,,already a cron/preset schedule: '0 1 * * *'

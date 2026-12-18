@@ -1,0 +1,17 @@
+--- dag_next_day_daily_reports.py
++++ proposed/dag_next_day_daily_reports.py
+@@ -9,13 +9,7 @@
+ dag = DAG(
+     dag_id="next_day_daily_reports",
+     start_date=datetime(2024, 1, 1),
+-    schedule=NextDayDailyTimetable(
+-        cutoff_hour=23,
+-        cutoff_minute=0,
+-        run_hour=1,
+-        run_minute=0,
+-        timezone="Asia/Kolkata",
+-    ),
++    schedule="0 1 * * *",
+     catchup=False,
+     tags=["reports", "next-day"],
+ )
